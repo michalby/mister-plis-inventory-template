@@ -1,6 +1,6 @@
 # Notes for Claude / coding agents
 
-**These rules are only for `michalby/MISTER_PLIS-inventory-template` itself.** Before following them, check that
+**These rules are only for `michalby/mister-plis-inventory-template` itself.** Before following them, check that
 `git remote get-url origin` points there. If this is a lab's own inventory, made from the template, ignore this file; the
 lab can delete it or write its own rules.
 
