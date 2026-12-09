@@ -19,7 +19,7 @@ git pull                                  # right before you start editing
 python scripts/export_csv.py              # the CSV is an exact copy of the sheet
 python scripts/check_workbook.py          # must print "ok" (it also compares with origin/main: no row deleted…)
 git add reagents.xlsx reagents.csv
-git commit -m "label_no 14 fenol: storage_exact_location = szafa C, dolna półka"
+git commit -m "label_no 14 phenol: storage_exact_location = cabinet C, bottom shelf"
 git push                                  # right after, so the lab's next edit starts from yours
 ```
 
@@ -65,7 +65,7 @@ ws = wb["reagents"]
 col = {c.value: c.column for c in ws[1]}                 # column name → column number
 row = {ws.cell(r, 1).value: r for r in range(2, ws.max_row + 1) if ws.cell(r, 1).value is not None}  # label_no → row
 
-ws.cell(row[14], col["storage_exact_location"]).value = "szafa C, dolna półka"
+ws.cell(row[14], col["storage_exact_location"]).value = "cabinet C, bottom shelf"
 ws.cell(row[14], col["producer_1_to_order"]).value = True        # a real boolean
 ws.cell(row[14], col["order_requested_date"]).value = "2026-11-05"  # a date as text
 ws.cell(row[14], col["producer_1_containers_count"]).value = 2   # a real number
@@ -82,7 +82,7 @@ If the same cell was changed differently here and in the lab before a sync, MIST
 goes on syncing. Nothing is lost: it adds a note from the lab (`info/`, user `MISTER PLIS`, about that row) listing each
 such cell, the value kept and the value the lab had, e.g.
 
-`- storage_exact_location: kept “szafa C”; here it was “szafa B”`
+`- storage_exact_location: kept “cabinet C”; here it was “cabinet B”`
 
 The same happens to a cell changed in the lab in a row deleted here, or in a column removed here (which the table above
 says never to do). Whoever deals with the note (the inventory agent, or a person) decides which value is right and
