@@ -195,6 +195,9 @@ def check_notes() -> list[str]:
             problems.append(f"{name}: its id “{note.get('id')}” is not its file name")
         if note.get("status") not in STATUSES:
             problems.append(f"{name}: status “{note.get('status')}” is not one of {', '.join(sorted(STATUSES))}")
+        done_at = note.get("done_at")
+        if done_at is not None and (isinstance(done_at, bool) or not isinstance(done_at, (int, float))):
+            problems.append(f"{name}: “done_at” is a time in Unix seconds (a number)")
         thread = note.get("thread", [])
         if not isinstance(thread, list):
             problems.append(f"{name}: thread is not a list")
@@ -207,6 +210,9 @@ def check_notes() -> list[str]:
                 continue
             if m.get("from") not in ("agent", "person"):
                 problems.append(f"{name}: message {m.get('id')}: “from” is agent or person")
+            for what, t in (("at", m.get("at")), ("answer.at", (m.get("answer") or {}).get("at") if isinstance(m.get("answer"), dict) else None)):
+                if t is not None and (isinstance(t, bool) or not isinstance(t, (int, float))):
+                    problems.append(f"{name}: message {m.get('id')}: “{what}” is a time in Unix seconds (a number)")
             ask = m.get("ask")
             if ask is not None and (not isinstance(ask, dict) or ask.get("kind") not in ASK_KINDS
                                     or (ask.get("kind") == "choice" and not ask.get("options"))):
